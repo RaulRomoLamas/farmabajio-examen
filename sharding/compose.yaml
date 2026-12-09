@@ -1,0 +1,27 @@
+services:
+  configsvr:
+    image: mongo:8.0
+    command: ["mongod", "--configsvr", "--replSet", "rsConfig", "--port", "27017", "--dbpath", "/data/configdb", "--bind_ip_all"]
+    volumes:
+      - datosConfig:/data/configdb
+
+  shard1:
+    image: mongo:8.0
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard1", "--port", "27017", "--bind_ip_all"]
+    volumes:
+      - datosShard1:/data/db
+
+  shard2:
+    image: mongo:8.0
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard2", "--port", "27017", "--bind_ip_all"]
+    volumes:
+      - datosShard2:/data/db
+
+  mongos:
+    image: mongo:8.0
+    command: ["mongos", "--configdb", "rsConfig/configsvr:27017", "--port", "27017", "--bind_ip_all"]
+
+volumes:
+  datosConfig:
+  datosShard1:
+  datosShard2:
