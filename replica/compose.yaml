@@ -1,0 +1,23 @@
+services:
+  mongo1:
+    image: mongo:8.0
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all"]
+    volumes:
+      - datos1:/data/db
+
+  mongo2:
+    image: mongo:8.0
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all"]
+    volumes:
+      - datos2:/data/db
+
+  mongo3:
+    image: mongo:8.0
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all"]
+    volumes:
+      - datos3:/data/db
+
+volumes:
+  datos1:
+  datos2:
+  datos3:
